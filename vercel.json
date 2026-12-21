@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/download.js": { "includeFiles": "private/**" }
+  }
+}

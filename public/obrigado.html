@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seu pedido · CNH no Seu Ritmo</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141518);--ink:light-dark(#16171a,#f1efea);--mut:light-dark(#55575e,#b3b1ab);--card:light-dark(#fff,#1e1f23);--line:light-dark(#e4e1da,#33343a);--cone:#e8572a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+header{background:var(--cone);color:#fff;padding:40px 20px}
+h1{font:800 clamp(30px,5vw,44px)/1.05 Archivo,sans-serif;margin:0 auto;max-width:720px}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px}
+ul{list-style:none;padding:0;margin:0}
+li a{display:flex;align-items:center;min-height:52px;padding:0 16px;border-radius:10px;background:var(--cone);color:#fff;font-weight:600;text-decoration:none;margin-bottom:10px}
+li a:focus-visible{outline:3px solid #ffcc00;outline-offset:2px}
+.mut{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><h1 id="t">Conferindo o seu pagamento…</h1></header>
+<main>
+ <p id="msg">Isso leva alguns segundos.</p>
+ <div class="box" id="files" hidden><ul id="list"></ul><p class="mut">Os links também foram para o seu e-mail e valem por 30 dias. Baixe e guarde os arquivos. Comece pelo capítulo 3 do guia, o mapa das etapas.</p></div>
+ <p class="mut">CNH no Seu Ritmo é um material independente, sem ligação com o Detran, a Senatran ou o app CNH do Brasil.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const q=new URLSearchParams(location.search);
+const pid=q.get('payment_id')||q.get('collection_id'); const ref=q.get('external_reference');
+let tries=0;
+async function load(){
+ if(!pid||!ref||pid==='null'){ $('t').textContent='Não encontramos o seu pedido'; $('msg').textContent='Se você pagou, os arquivos chegam no seu e-mail assim que o pagamento for aprovado. Se não chegar em 1 hora, confira o spam ou fale com a gente respondendo o e-mail do Mercado Pago.'; return; }
+ try{
+  const r=await fetch(`/api/pedido?payment_id=${encodeURIComponent(pid)}&external_reference=${encodeURIComponent(ref)}`); const d=await r.json();
+  if(d.status==='approved'){
+   $('t').textContent='Pagamento aprovado. Seus arquivos estão aqui';
+   $('msg').textContent='Obrigado pela compra!';
+   $('list').innerHTML=''; d.links.forEach(l=>{const li=document.createElement('li');const a=document.createElement('a');a.href=l.url;a.textContent='Baixar: '+l.name;li.append(a);$('list').append(li);});
+   $('files').hidden=false;
+   fetch('/api/config').then(r=>r.json()).then(c=>{ if(!c.pixelId)return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',c.pixelId); fbq('track','PageView');
+    let sent=false; try{sent=localStorage.getItem(d.eventId)==='1'}catch(e){}
+    if(!sent){ fbq('track','Purchase',{value:d.value,currency:'BRL',content_ids:[d.combo],content_type:'product'},{eventID:d.eventId}); try{localStorage.setItem(d.eventId,'1')}catch(e){} }
+   }).catch(()=>{});
+  } else if(d.status==='pending'||d.status==='in_process'){
+   $('t').textContent='Pagamento em análise'; $('msg').textContent='Assim que o Mercado Pago aprovar, os arquivos chegam no seu e-mail. Pagamentos por boleto podem levar até 3 dias úteis.';
+   if(++tries<20) setTimeout(load,15000);
+  } else if(d.status==='rejected'||d.status==='cancelled'){
+   $('t').textContent='O pagamento não foi aprovado'; $('msg').innerHTML='Nenhum valor foi cobrado por este pedido. <a href="/#oferta">Tentar de novo</a>';
+  } else if(d.status){
+   $('t').textContent='Este pedido não está ativo'; $('msg').textContent='Se você acha que é um engano, responda o e-mail do Mercado Pago com o número do pagamento.';
+  } else { throw new Error(); }
+ }catch(e){ $('t').textContent='Não conseguimos conferir agora'; $('msg').textContent='Os arquivos chegam no seu e-mail assim que o pagamento for aprovado. Você também pode recarregar esta página em alguns minutos.'; }
+}
+load();
+}
+</script>
+</body>
+</html>

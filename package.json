@@ -1,0 +1,17 @@
+{
+  "name": "cnh-no-seu-ritmo-checkout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Venda do guia CNH no Seu Ritmo com Checkout Pro do Mercado Pago, entrega automática e evento de compra na Meta.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.10"
+  }
+}
