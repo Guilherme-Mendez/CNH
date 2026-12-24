@@ -9,6 +9,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const required = [
   'public/index.html',
   'public/obrigado.html',
+  'public/img/capa.jpg',
+  'public/img/pagina-custos.jpg',
+  'public/img/pagina-onde-trava.jpg',
+  'public/img/pagina-prova-pratica.jpg',
   'api/config.js',
   'api/checkout.js',
   'api/pedido.js',

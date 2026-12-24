@@ -7,6 +7,16 @@
 <meta name="claude:search" content="Página de vendas de um guia em PDF sobre como tirar a primeira habilitação sem autoescola, com uma calculadora de custo por estado. A pessoa escolhe o estado, as horas de aula e o valor da hora e vê o custo estimado. Visual em laranja de cone de trânsito, branco e grafite, com um mapa das etapas como uma estrada. Também chamada de landing page ou página de pré-venda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script>
+(function(){
+ try{
+  var q=(new URLSearchParams(location.search).get('utm_content')||'').toLowerCase();
+  if(q) sessionStorage.setItem('utm_content', q);
+  var v=(q||sessionStorage.getItem('utm_content')||'a').charAt(0);
+  document.documentElement.setAttribute('data-ad', v==='b'||v==='c'?v:'a');
+ }catch(e){ document.documentElement.setAttribute('data-ad','a'); }
+})();
+</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141518);--ink:light-dark(#16171a,#f1efea);--mut:light-dark(#55575e,#b3b1ab);--card:light-dark(#ffffff,#1e1f23);--line:light-dark(#e4e1da,#33343a);--cone:#e8572a;--cone2:light-dark(#fff1ea,#2a1a14);--road:#2b2d31;--lane:#ffcc00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -20,17 +30,17 @@ p{margin:0 0 1em;max-width:68ch}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 section{padding:64px 0}
-.review{background:var(--lane);color:#16171a;font-size:13px;text-align:center;padding:8px 16px}
 .hero{background:var(--cone);color:#fff;padding:48px 0 56px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero p.lead{font-size:18px;color:#fff6f1}
 .hero small{display:block;color:#ffe3d6;font-size:13px;margin-top:10px}
+.legal{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;color:#fff;font-size:15px;max-width:68ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;border:0;font:700 17px Archivo,Inter,sans-serif;cursor:pointer;text-decoration:none}
 .btn.main{background:#16171a;color:#fff}
 .btn.alt{background:var(--cone);color:#fff}
 .btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lane);outline-offset:2px}
-.calc{background:var(--card);color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
-.calc h2{font-size:24px}
+.calc,.adcard{background:var(--card);color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.calc h2,.adcard h2{font-size:24px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 input,select{width:100%;min-height:46px;font:16px Inter,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -63,11 +73,13 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--cone)}
 .price .was{color:var(--mut);font-size:15px}
 .price ul{padding-left:20px;margin:16px 0}
 .price li{margin-bottom:6px}
-.combos label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-weight:400}
-.combos label:has(input:checked){border:2px solid var(--cone)}
-.combos input{width:20px;min-height:20px;accent-color:var(--cone)}
-.combos .pr{margin-left:auto;font:800 18px Archivo,sans-serif;white-space:nowrap}
-.bumps{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.seal{display:inline-block;background:var(--lane);color:#16171a;font:700 13px Archivo,sans-serif;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.bump{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--cone);border-radius:12px;padding:14px;margin:16px 0;cursor:pointer;font-weight:400}
+.bump input{width:22px;min-height:22px;margin-top:3px;accent-color:var(--cone)}
+.bump b{display:block;margin-bottom:4px}
+.bump span{font-size:14px;color:var(--mut);font-weight:400}
+.guarantee{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--mut)}
+.guarantee b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--cone);color:#fff;display:grid;place-items:center;font:800 13px Archivo,sans-serif;text-align:center;line-height:1.1}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .two ul{padding-left:20px}
 details{border-bottom:1px solid var(--line);padding:16px 0}
@@ -76,8 +88,28 @@ details p{margin:10px 0 0}
 footer{background:var(--road);color:#c9c7c1;font-size:13.5px;padding:36px 0}
 footer p{max-width:90ch}
 .note{font-size:14px;margin-top:10px;min-height:20px}
-@media(max-width:900px){.hero .wrap,.offer .wrap,.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:18px}.route:before{left:22px;right:auto;top:0;bottom:0;border-top:0;border-left:4px dashed var(--lane)}.route li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;text-align:left;align-items:center}.route .n{margin:0}.grid3,.stats{grid-template-columns:minmax(0,1fr)}}
+.preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.preview figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.preview img{display:block;width:100%;height:auto;background:#fff}
+.preview figcaption{padding:10px 12px 14px;font-size:14px;font-weight:600}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.steps .n{width:32px;height:32px;border-radius:50%;background:var(--cone2);color:var(--cone);display:grid;place-items:center;font:800 14px Archivo,sans-serif}
+.steps .junto{display:block;font-size:12.5px;color:var(--cone);font-weight:600;margin-top:2px}
+.faults{width:100%;border-collapse:collapse;font-size:14px}
+.faults th,.faults td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.faults th:last-child,.faults td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.who .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:start}
+.who .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+html[data-ad=b] .copy-a,html[data-ad=b] .copy-c,html[data-ad=b] .hero .side-a,html[data-ad=b] .side-c,
+html[data-ad=c] .copy-a,html[data-ad=c] .copy-b,html[data-ad=c] .hero .side-a,html[data-ad=c] .side-b,
+html[data-ad=a] .copy-b,html[data-ad=a] .copy-c,html[data-ad=a] .side-b,html[data-ad=a] .side-c,
+html:not([data-ad]) .copy-b,html:not([data-ad]) .copy-c,html:not([data-ad]) .side-b,html:not([data-ad]) .side-c{display:none}
+html[data-ad=a] #calc-below,html:not([data-ad]) #calc-below{display:none}
+.dock{display:none}
+@media(max-width:900px){.hero .wrap,.offer .wrap,.two,.who .wrap{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:18px}.route:before{left:22px;right:auto;top:0;bottom:0;border-top:0;border-left:4px dashed var(--lane)}.route li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;text-align:left;align-items:center}.route .n{margin:0}.grid3,.stats,.preview{grid-template-columns:minmax(0,1fr)}.dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.12)}.dock[hidden]{display:none}.dock b{display:block;font:700 14px Archivo,sans-serif}.dock span{color:var(--cone);font:800 20px Archivo,sans-serif}.dock .btn{min-height:44px;padding:0 16px;font-size:15px;white-space:nowrap}body.dock-on{padding-bottom:76px}}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px) and (max-width:1100px){.preview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -85,27 +117,72 @@ footer p{max-width:90ch}
 <header class="hero">
  <div class="wrap">
   <div>
-   <h1>Tire a CNH sem autoescola sem se perder no caminho</h1>
-   <p class="lead">Um guia com cada etapa na ordem certa, quanto você vai pagar no seu estado e o que o examinador avalia na prova prática. Para ler numa tarde e consultar até a habilitação.</p>
+   <div class="copy-a">
+    <h1>Tire a CNH sem autoescola sem se perder no caminho</h1>
+    <p class="lead">Um guia com cada etapa na ordem certa, quanto você vai pagar no seu estado e o que o examinador avalia na prova prática. Para ler numa tarde e consultar até a habilitação.</p>
+   </div>
+   <div class="copy-b">
+    <h1>Começou a CNH pelo app? Veja qual é o seu próximo passo</h1>
+    <p class="lead">São 9 etapas, e 3 delas podem andar juntas. O guia mostra a ordem certa, o que fazer em cada uma e onde o processo costuma travar, para o seu pedido não ficar parado.</p>
+   </div>
+   <div class="copy-c">
+    <h1>Na prova prática, até 10 pontos e você ainda passa</h1>
+    <p class="lead">Cada falta soma pontos conforme a gravidade, e uma falta sozinha não reprova. O guia mostra quanto vale cada falta, as que mais aparecem no percurso e o que treinar em cada aula.</p>
+   </div>
+   <p class="legal">✔ É permitido em todo o Brasil. Desde a Resolução Contran nº 1.020, de dezembro de 2025, a autoescola deixou de ser obrigatória. Você pode fazer as aulas com instrutor autônomo autorizado pelo Detran.</p>
    <a class="btn main" href="#oferta" id="hero-cta">Quero o guia</a>
    <small>PDF atualizado em 21/12/2026 · garantia de 15 dias · guia independente, sem ligação com órgãos de trânsito</small>
   </div>
-  <form class="calc" id="calc" aria-labelledby="calc-t">
-   <h2 id="calc-t">Quanto vai custar a sua CNH?</h2>
-   <div class="row">
-    <div><label for="uf">Seu estado</label><select id="uf"></select></div>
-    <div><label for="vh">Valor da hora de aula (R$)</label><input id="vh" type="number" inputmode="decimal" min="0" step="5" value="150"></div>
-   </div>
-   <label for="hr">Horas de aula prática: <span id="hr-o">2</span></label>
-   <input id="hr" type="range" min="2" max="12" step="1" value="2">
-   <p class="fine" style="margin:4px 0 14px">2 horas é o mínimo. Quem nunca dirigiu costuma precisar de 6 ou mais.</p>
-   <label class="chk"><input id="alug" type="checkbox"> Vou alugar o carro do instrutor para a prova</label>
-   <div class="total"><span>Custo estimado</span><b id="tot">R$ 0</b><span id="det"></span></div>
-   <p class="cmp" id="cmp"></p>
-   <p class="fine">Estimativa a partir de um levantamento público de custos por estado (EstudaCNH, atualizado em 2026), com taxas, exames e 2 aulas. Os valores oficiais são os da guia do Detran do seu estado.</p>
-  </form>
+  <div class="side-a" id="hero-calc">
+   <form class="calc" id="calc" aria-labelledby="calc-t">
+    <h2 id="calc-t">Quanto vai custar a sua CNH?</h2>
+    <div class="row">
+     <div><label for="uf">Seu estado</label><select id="uf"></select></div>
+     <div><label for="vh">Valor da hora de aula (R$)</label><input id="vh" type="number" inputmode="decimal" min="0" step="5" value="150"></div>
+    </div>
+    <label for="hr">Horas de aula prática: <span id="hr-o">2</span></label>
+    <input id="hr" type="range" min="2" max="12" step="1" value="2">
+    <p class="fine" style="margin:4px 0 14px">2 horas é o mínimo. Quem nunca dirigiu costuma precisar de 6 ou mais.</p>
+    <label class="chk"><input id="alug" type="checkbox"> Vou alugar o carro do instrutor para a prova</label>
+    <div class="total"><span>Custo estimado</span><b id="tot">R$ 0</b><span id="det"></span></div>
+    <p class="cmp" id="cmp"></p>
+    <p class="fine">Estimativa a partir de um levantamento público de custos por estado (EstudaCNH, atualizado em 2026), com taxas, exames e 2 aulas. Os valores oficiais são os da guia do Detran do seu estado.</p>
+   </form>
+  </div>
+  <aside class="adcard side-b">
+   <h2>As 9 etapas da CNH</h2>
+   <ol class="steps">
+    <li><span class="n">1</span><span>Abrir o pedido no app</span></li>
+    <li><span class="n">2</span><span>Curso teórico grátis</span></li>
+    <li><span class="n">3</span><span>Biometria<span class="junto">pode andar junto com as outras</span></span></li>
+    <li><span class="n">4</span><span>Exames médico e psicológico<span class="junto">pode andar junto com as outras</span></span></li>
+    <li><span class="n">5</span><span>Exame toxicológico<span class="junto">pode andar junto com as outras</span></span></li>
+    <li><span class="n">6</span><span>Prova teórica</span></li>
+    <li><span class="n">7</span><span>Aulas práticas</span></li>
+    <li><span class="n">8</span><span>Prova prática</span></li>
+    <li><span class="n">9</span><span>Permissão para Dirigir</span></li>
+   </ol>
+   <p class="fine">Na mediana, o processo levou 147 dias em 2026, e 41% das pessoas passaram de 6 meses (Ministério dos Transportes, janeiro a agosto de 2026). No guia, cada etapa vem com onde fazer, quanto custa e o tempo típico.</p>
+  </aside>
+  <aside class="adcard side-c">
+   <h2>Quanto vale cada falta</h2>
+   <table class="faults">
+    <thead><tr><th>Falta</th><th>Pontos</th></tr></thead>
+    <tbody>
+     <tr><td>Não sinalizar com a seta antes de virar ou mudar de faixa</td><td>4</td></tr>
+     <tr><td>Parar sobre a faixa de pedestres na troca do sinal</td><td>2</td></tr>
+     <tr><td>Avançar o sinal vermelho ou a placa de PARE</td><td>6</td></tr>
+     <tr><td>Não usar o cinto de segurança</td><td>4</td></tr>
+    </tbody>
+   </table>
+   <p class="fine">Uma falta gravíssima e uma grave somam 10 pontos e ainda aprovam. Duas gravíssimas somam 12 e reprovam. A lista completa vem no bônus 4.</p>
+  </aside>
  </div>
 </header>
+
+<section id="calc-below">
+ <div class="wrap" id="calc-slot"></div>
+</section>
 
 <section>
  <div class="wrap">
@@ -130,6 +207,19 @@ footer p{max-width:90ch}
 
 <section>
  <div class="wrap">
+  <h2>Veja o guia por dentro</h2>
+  <p>Páginas reais da edição de 21/12/2026. São 15 páginas, para ler numa tarde e consultar até a habilitação.</p>
+  <div class="preview">
+   <figure><img src="/img/capa.jpg" alt="Capa do guia CNH no Seu Ritmo" width="1310" height="1853" loading="lazy"><figcaption>A capa</figcaption></figure>
+   <figure><img src="/img/pagina-custos.jpg" alt="Página do guia sobre quanto custa a CNH no seu estado" width="1310" height="1853" loading="lazy"><figcaption>Quanto custa no seu estado</figcaption></figure>
+   <figure><img src="/img/pagina-onde-trava.jpg" alt="Página do guia sobre onde o processo da CNH trava" width="1310" height="1853" loading="lazy"><figcaption>Onde o processo trava</figcaption></figure>
+   <figure><img src="/img/pagina-prova-pratica.jpg" alt="Página do guia sobre como a prova prática é pontuada" width="1310" height="1853" loading="lazy"><figcaption>Como a prova prática é pontuada</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
   <h2>O que vem no guia</h2>
   <div class="grid3" id="items"></div>
  </div>
@@ -139,18 +229,44 @@ footer p{max-width:90ch}
  <div class="wrap">
   <div>
    <h2>Menos que o preço de uma aula prática</h2>
-   <p>Uma hora de aula com instrutor custa, em muitas cidades, mais de R$ 100. O guia custa menos que isso e ajuda você a decidir quantas aulas fazer, com quem e o que treinar em cada uma.</p>
+   <p>Uma hora de aula com instrutor custa, em muitas cidades, mais de R$ 100. O guia custa menos que isso e ajuda você a decidir quantas aulas fazer, com quem e o que treinar em cada uma. Uma aula a menos já paga o guia.</p>
    <div class="two">
     <div><h3>É para você se</h3><ul><li>vai tirar a primeira habilitação de carro</li><li>quer fazer sem pacote de autoescola</li><li>começou pelo app e não sabe o próximo passo</li><li>vai pagar a CNH de um filho e quer entender os custos</li></ul></div>
-    <div><h3>Não é para você se</h3><ul><li>procura promessa de aprovação garantida (ninguém pode dar)</li><li>quer o curso teórico oficial: ele é gratuito no aplicativo CNH do Brasil</li></ul></div>
+    <div><h3>Não é para você se</h3><ul><li>procura promessa de aprovação garantida, ninguém pode dar</li><li>quer o curso teórico oficial, que é gratuito no aplicativo CNH do Brasil</li></ul></div>
    </div>
   </div>
   <div class="price">
+   <div class="seal" id="launch-seal">Preço de lançamento</div>
+   <h3>CNH no Seu Ritmo: guia + 4 bônus</h3>
    <div class="was" id="launch-note">Carregando preços…</div>
-   <fieldset class="combos" id="combos" style="border:0;padding:0;margin:14px 0"><legend class="was" style="margin-bottom:8px">Escolha o seu pacote</legend></fieldset>
+   <div class="now" id="offer-price">R$ 47</div>
+   <ul>
+    <li>Guia principal em PDF, 15 páginas</li>
+    <li>Bônus 1: checklist do dia da prova</li>
+    <li>Bônus 2: roteiro para escolher instrutor, com mensagem pronta para pedir orçamento</li>
+    <li>Bônus 3: plano das aulas práticas, de 2 a 6 horas</li>
+    <li>Bônus 4: lista das faltas da prova, com os pontos de cada uma</li>
+    <li>Edição nova sem custo quando houver mudança relevante nas regras</li>
+   </ul>
+   <label class="bump"><input id="bump" type="checkbox"><span><b id="bump-label">Sim, quero o simulado e a planilha por + R$ 24,90</b><span>Simulado comentado com 30 questões no formato da prova teórica e a planilha de custo da CNH para preencher com os valores do seu estado.</span></span></label>
    <button class="btn alt" type="button" id="buy" style="width:100%">Comprar agora</button>
    <p class="note" id="buy-n" role="status"></p>
-   <div class="bumps">Todos os pacotes trazem o guia e os 4 bônus: checklist do dia da prova, roteiro para escolher instrutor, plano das aulas e lista das faltas. Pagamento pelo Mercado Pago, com Pix ou cartão. Os arquivos chegam no seu e-mail e na tela logo após a aprovação.<br>Garantia de 15 dias: se não for útil, devolvemos o valor.</div>
+   <div class="guarantee"><b>15<br>dias</b><span>Garantia de 15 dias. Se o guia não for útil para você, peça o dinheiro de volta em até 15 dias e devolvemos o valor inteiro.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="who">
+ <div class="wrap">
+  <div>
+   <h2>Quem fez este guia</h2>
+   <p>O CNH no Seu Ritmo é feito pela Neruva, um estúdio de produto digital de Brasília. Juntamos num só lugar o que está espalhado entre a resolução do Contran, o manual da prova prática, o balanço do governo e os sites dos Detrans, e escrevemos em linguagem simples.</p>
+  </div>
+  <div class="box">
+   <h3>Como conferimos as informações</h3>
+   <p>As regras vêm dos textos oficiais: Resolução Contran nº 1.020/2025, Portaria Senatran nº 927/2025, Lei nº 15.153/2025 e Manual Brasileiro de Exames de Direção Veicular.</p>
+   <p>Os números vêm do balanço CNH do Brasil, do Ministério dos Transportes.</p>
+   <p>A data da edição fica na capa, e quem comprou recebe a edição nova.</p>
   </div>
  </div>
 </section>
@@ -168,11 +284,20 @@ footer p{max-width:90ch}
  </div>
 </footer>
 
+<div class="dock" id="dock" hidden>
+ <div><b>Guia + 4 bônus</b><span id="dock-price">R$ 47</span></div>
+ <a class="btn alt" href="#oferta">Quero o guia</a>
+</div>
+
 <script>
 {
 const REF={AC:[1017,1217],AL:[982,1182],AM:[1158,1368],AP:[1110,1330],BA:[1097,1297],CE:[964,1154],DF:[1360,1560],ES:[1153,1363],GO:[981,1161],MA:[932,1139],MG:[1348,1548],MS:[1169,1369],MT:[874,1074],PA:[911,1111],PB:[927,1107],PE:[851,1041],PI:[976,1156],PR:[844,1044],RJ:[1070,1290],RN:[709,799],RO:[1100,1300],RR:[1175,1395],RS:[859,937],SC:[933,1133],SE:[862,1052],SP:[883,1103],TO:[831,1031]};
 const NOMES={AC:"Acre",AL:"Alagoas",AM:"Amazonas",AP:"Amapá",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MG:"Minas Gerais",MS:"Mato Grosso do Sul",MT:"Mato Grosso",PA:"Pará",PB:"Paraíba",PE:"Pernambuco",PI:"Piauí",PR:"Paraná",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RO:"Rondônia",RR:"Roraima",RS:"Rio Grande do Sul",SC:"Santa Catarina",SE:"Sergipe",SP:"São Paulo",TO:"Tocantins"};
 const $=i=>document.getElementById(i);
+const ad=document.documentElement.getAttribute('data-ad')||'a';
+if(ad==='b') document.title='Começou a CNH pelo app? Veja o próximo passo · CNH no Seu Ritmo';
+if(ad==='c') document.title='Até 10 pontos e você ainda passa · CNH no Seu Ritmo';
+if(ad==='b'||ad==='c') $('calc-slot').appendChild($('hero-calc'));
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const uf=$('uf');
 uf.innerHTML=Object.keys(NOMES).sort((a,b)=>NOMES[a].localeCompare(NOMES[b],'pt')).map(k=>`<option value="${k}"${k==='DF'?' selected':''}>${NOMES[k]}</option>`).join('');
@@ -196,26 +321,57 @@ $('route').innerHTML=STEPS.map((s,i)=>`<li><div class="n">${i+1}</div><div><div 
 const ITEMS=[["Guia principal","O que mudou e o mapa das etapas","As regras novas em linguagem simples e as 9 etapas, com o que fazer, onde e quanto custa em cada uma."],["Guia principal","Onde o processo trava","As esperas mais comuns e um calendário de 60 dias mostrando o que pode andar junto."],["Guia principal","Como funciona a prova prática","A nota por pontos, quando o examinador encerra a prova e as faltas que mais aparecem."],["Bônus","Checklist do dia da prova","Para a teórica e a prática: documentos, carro, roupa e o que fazer na hora."],["Bônus","Roteiro para escolher instrutor","Como conferir a credencial, 10 perguntas prontas, mensagem para pedir orçamento e sinais de alerta."],["Bônus","Plano das aulas e lista das faltas","O que treinar em cada hora, de 2 a 6 aulas, e todas as faltas da prova com os pontos de cada uma."]];
 $('items').innerHTML=ITEMS.map(x=>`<div class="item"><div class="tag">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('');
 
-const FAQ=[["Este guia é oficial?","Não. É um material independente, sem ligação com o governo, a Senatran, os Detrans ou o aplicativo CNH do Brasil. O processo oficial é feito no aplicativo e no Detran do seu estado."],["O curso teórico é grátis. Por que pagar pelo guia?","O curso oficial ensina o conteúdo da prova teórica. O guia organiza o processo inteiro: a ordem das etapas, os custos, onde costuma travar, como escolher instrutor e como a prova prática é pontuada."],["O guia garante que eu passe na prova?","Não. Quem avalia é a comissão do Detran. O guia mostra o que é avaliado e como se preparar."],["Serve para moto?","O guia é focado no carro (categoria B). As etapas e regras gerais valem também para moto, mas o plano de aulas e a lista de faltas são do carro."],["E se as regras mudarem?","A data de atualização fica na capa. Quando houver mudança relevante, quem comprou recebe a nova edição."],["Como recebo?","Em PDF, logo após a confirmação do pagamento."],["E se eu não gostar?","Você tem 15 dias para pedir o dinheiro de volta."]];
+const FAQ=[["É permitido tirar a CNH sem autoescola?","Sim. A Resolução Contran nº 1.020, de 1º de dezembro de 2025, tirou a obrigação da autoescola. As aulas práticas podem ser feitas com instrutor autônomo autorizado pelo Detran ou numa autoescola, como você preferir. O guia mostra como conferir se o instrutor é autorizado."],["Vale no meu estado?","A regra é nacional e vale em todos os estados. O que muda de um estado para outro são as taxas, as datas, os locais e alguns detalhes da prova."],["Este guia é oficial?","Não. É um material independente, sem ligação com o governo, a Senatran, os Detrans ou o aplicativo CNH do Brasil."],["O curso teórico é grátis. Por que pagar pelo guia?","O curso oficial ensina o conteúdo da prova teórica. O guia organiza o processo inteiro: a ordem das etapas, os custos, onde costuma travar, como escolher instrutor e como a prova prática é pontuada."],["O guia garante que eu passe na prova?","Não. Quem avalia é a comissão do Detran. O guia mostra o que é avaliado e como se preparar."],["Serve para moto?","O guia é focado no carro (categoria B). As etapas e regras gerais valem também para moto, mas o plano de aulas e a lista de faltas são do carro."],["E se as regras mudarem?","A data de atualização fica na capa. Quando houver mudança relevante, quem comprou recebe a nova edição."],["Como recebo?","Em PDF, logo após a confirmação do pagamento."],["E se eu não gostar?","Você tem 15 dias para pedir o dinheiro de volta."]];
 $('faq').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-let pixel=null;
+const reais=v=>Number.isInteger(v)?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}):money(v);
+let pixel=null, prices={guia:47,completo:71.9};
+function comboId(){ return $('bump').checked?'completo':'guia'; }
+function paintOffer(){
+ const id=comboId(); const price=prices[id];
+ $('offer-price').textContent=reais(prices.guia);
+ $('buy').textContent=`Comprar agora por ${reais(price)}`;
+ if($('dock-price')) $('dock-price').textContent=reais(prices.guia);
+}
+$('bump').addEventListener('change',paintOffer);
 fetch('/api/config').then(r=>r.json()).then(c=>{
- $('combos').insertAdjacentHTML('beforeend',c.combos.map((x,i)=>`<label><input type="radio" name="combo" value="${x.id}"${i===0?' checked':''}><span>${x.title}</span><span class="pr">${money(x.price)}</span></label>`).join(''));
  const g=c.combos.find(x=>x.id==='guia');
+ const full=c.combos.find(x=>x.id==='completo');
+ prices={guia:g.price,completo:full.price};
+ $('launch-seal').hidden=!c.launch;
  $('launch-note').textContent=c.launch?`Preço de lançamento até ${new Date(c.launchEndsAt).toLocaleDateString('pt-BR')}. Depois, o guia passa a ${money(c.regularPrice)}.`:'';
- $('hero-cta').textContent=`Quero o guia por ${money(g.price)}`;
+ $('hero-cta').textContent=`Quero o guia por ${reais(g.price)}`;
+ $('bump-label').textContent=`Sim, quero o simulado e a planilha por + ${money(full.price-g.price)}`;
+ paintOffer();
  if(c.pixelId){pixel=c.pixelId;loadPixel(c.pixelId);}
 }).catch(()=>{$('launch-note').textContent='Não foi possível carregar os preços. Recarregue a página.'});
 function loadPixel(id){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',id);fbq('track','PageView');fbq('track','ViewContent',{content_ids:['guia'],content_type:'product',currency:'BRL'});}
 $('buy').addEventListener('click',async()=>{
- const sel=document.querySelector('input[name=combo]:checked'); if(!sel)return;
+ const combo=comboId();
  $('buy').disabled=true; $('buy-n').textContent='Abrindo o pagamento…';
- if(window.fbq)fbq('track','InitiateCheckout',{content_ids:[sel.value],currency:'BRL'});
- try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({combo:sel.value})});const d=await r.json();if(!r.ok||!d.url)throw new Error(d.error);location.href=d.url;}
- catch(e){$('buy').disabled=false;$('buy-n').textContent=(e&&e.message)||'Não foi possível abrir o pagamento. Tente de novo.';}
+ if(window.fbq)fbq('track','InitiateCheckout',{content_ids:[combo],currency:'BRL'});
+ try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({combo})});const d=await r.json();if(!r.ok||!d.url)throw new Error(d.error);location.href=d.url;}
+ catch(e){$('buy').disabled=false;$('buy-n').textContent=(e&&e.message)||'Não foi possível abrir o pagamento. Tente de novo.'; paintOffer();}
 });
+paintOffer();
+const seen={hero:true,oferta:false};
+function syncDock(){
+ const show=matchMedia('(max-width:900px)').matches&&!seen.hero&&!seen.oferta;
+ $('dock').hidden=!show;
+ document.body.classList.toggle('dock-on', show);
+}
+const dockWatch=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.target.classList.contains('hero')) seen.hero=e.isIntersecting;
+  if(e.target.id==='oferta') seen.oferta=e.isIntersecting;
+ });
+ syncDock();
+},{threshold:0});
+dockWatch.observe(document.querySelector('.hero'));
+dockWatch.observe($('oferta'));
+addEventListener('resize', syncDock);
+syncDock();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
